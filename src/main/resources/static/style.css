@@ -1,0 +1,22 @@
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 30px;
+    background-color: #111;
+    color: white;
+}
+
+.header-container {
+    display: flex;
+    gap: 20px;
+}
+
+.sign_id, .shop_now {
+    cursor: pointer;
+    color: #ddd;
+}
+
+.sign_id:hover, .shop_now:hover {
+    color: white;
+}

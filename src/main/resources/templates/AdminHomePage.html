@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>LoveForever</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar navbar-expand-lg navbar-light bg-light">
+    <div class="container-fluid">
+        <a class="navbar-brand fw-bold" th:href="@{/ecommerce}">LoverForever</a>
+
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div class="collapse navbar-collapse" id="navbarSupportedContent">
+
+            <!-- LEFT MENU -->
+            <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+                <li class="nav-item"><a class="nav-link active" href="#">MEN</a></li>
+                <li class="nav-item"><a class="nav-link" href="#">WOMEN</a></li>
+                <li class="nav-item"><a class="nav-link" href="#">KIDS</a></li>
+                <li class="nav-item"><a class="nav-link" href="#">GENZ</a></li>
+                <li class="nav-item">
+                    <a class="nav-link" href="#">STUDIO <sup class="text-danger fw-bold">NEW</sup></a>
+                </li>
+                <li class="nav-item dropdown">
+                    <a class="nav-link dropdown-toggle" href="#" data-bs-toggle="dropdown">New</a>
+                    <ul class="dropdown-menu">
+                        <li><a class="dropdown-item" href="#">Action</a></li>
+                        <li><a class="dropdown-item" href="#">Another action</a></li>
+                    </ul>
+                </li>
+            </ul>
+
+            <!-- SEARCH BAR -->
+            <form class="d-flex me-4" role="search">
+                <input class="form-control me-2" type="search" placeholder="Search">
+                <button class="btn btn-outline-success">Search</button>
+            </form>
+
+            <!-- RIGHT MENU -->
+            <ul class="navbar-nav">
+                <li class="nav-item"><a class="nav-link" href="/ecommerce/register">Profile</a></li>
+                <li class="nav-item"><a class="nav-link" href="/ecommerce/register">Register</a></li>
+                <li class="nav-item"><a class="nav-link" href="/ecommerce/login">Login</a></li>
+            </ul>
+
+        </div>
+    </div>
+</nav>
+
+<main>
+    <div class="card" style="width: 18rem;">
+        <img src="https://www.lemon8-app.com/seo/image?item_id=7562389946397540919&index=0&sign=416cbfed9212831949095b224942c64f" class="card-img-top" alt="...">
+        <div class="card-body">
+            <h5 class="card-title">Category</h5>
+            <p class="card-text">
+                Explore a wide range of categories including electronics, fashion, accessories, and more. Find quality products that match your needs and lifestyle.
+            </p>
+            <a href="/ecommerce/admincategory" class="btn btn-primary">Enter Category</a>
+        </div>
+    </div>
+
+
+    <div class="card" style="width: 18rem;"  th:each="product : ${products}">
+        <img th:src="@{/ecommerce/adminhome/image/{id}(id=${product.product_id})}" class="card-img-top" alt="...">
+        <div class="card-body">
+            <h5 class="card-title" th:text="${product.product_name}"></h5>
+            <p class="card-text" th:text="${product.product_description}"></p>
+            <h5 class="card-title" th:text="${product.product_price}"></h5>
+            <a href="#" class="btn btn-primary">Go somewhere</a>
+        </div>
+    </div>
+</main>
+
+</body>
+</html>

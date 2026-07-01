@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.w3.org/1999/xhtml">
+<head>
+    <meta charset="UTF-8">
+    <title>Register</title>
+
+    <!-- Bootstrap -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+
+<body class="bg-light">
+
+<nav class="navbar navbar-expand-lg navbar-light bg-light">
+    <div class="container-fluid">
+        <a class="navbar-brand fw-bold" th:href="@{/ecommerce}">LoveForever</a>
+
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div class="collapse navbar-collapse" id="navbarSupportedContent">
+
+            <!-- LEFT MENU -->
+            <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+                <li class="nav-item"><a class="nav-link active" href="#">MEN</a></li>
+                <li class="nav-item"><a class="nav-link" href="#">WOMEN</a></li>
+                <li class="nav-item"><a class="nav-link" href="#">KIDS</a></li>
+                <li class="nav-item"><a class="nav-link" href="#">GENZ</a></li>
+                <li class="nav-item">
+                    <a class="nav-link" href="#">STUDIO <sup class="text-danger fw-bold">NEW</sup></a>
+                </li>
+                <li class="nav-item dropdown">
+                    <a class="nav-link dropdown-toggle" href="#" data-bs-toggle="dropdown">New</a>
+                    <ul class="dropdown-menu">
+                        <li><a class="dropdown-item" href="#">Action</a></li>
+                        <li><a class="dropdown-item" href="#">Another action</a></li>
+                    </ul>
+                </li>
+            </ul>
+
+            <!-- SEARCH BAR -->
+            <form class="d-flex me-4" role="search">
+                <input class="form-control me-2" type="search" placeholder="Search">
+                <button class="btn btn-outline-success">Search</button>
+            </form>
+
+            <!-- RIGHT MENU -->
+            <ul class="navbar-nav">
+<!--                from contoller bringing the data-->
+                <li class="nav-item"><a class="nav-link" th:href="@{/ecommerce/register}">Profile</a></li>
+                <li class="nav-item"><a class="nav-link" href="#">Wishlist</a></li>
+                <li class="nav-item"><a class="nav-link" href="#">Bag</a></li>
+            </ul>
+
+        </div>
+    </div>
+</nav>
+
+<div class="container mt-5">
+
+    <div class="row justify-content-center">
+        <div class="col-md-6">
+
+            <!-- CARD -->
+            <div class="card shadow p-4">
+
+                <h3 class="text-center mb-4">Register</h3>
+
+                <form  method="post" th:action="@{/ecommerce/register}" th:object="${register}">
+
+                <!-- EMAIL -->
+                <div class="mb-3">
+                    <label class="form-label">Email address</label>
+                    <input type="email" name="registeremail" class="form-control" placeholder="name@example.com" >
+                </div>
+
+                <!-- NAME -->
+                <div class="mb-3">
+                    <label class="form-label">Name</label>
+                    <input type="text" name="registername" class="form-control" placeholder="Enter your name" >
+                </div>
+
+                <!-- PASSWORD -->
+                <div class="mb-3">
+                    <label class="form-label">Password</label>
+                    <input type="password" name="registerpass" class="form-control" placeholder="Enter password" >
+
+                    <div class="form-text">
+                        Your password must be 8-20 characters long, contain letters and numbers.
+                    </div>
+                </div>
+
+                <!-- BUTTON -->
+                    <button type="submit" class="btn btn-primary w-100">Register</button>
+
+                    <div class="form-text mt-2 text-center">
+                        Are you an admin? <a th:href="@{/ecommerce/adminregister}" class="text-primary fw-bold">Click here to register</a>
+                    </div>
+
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+</body>
+</html>

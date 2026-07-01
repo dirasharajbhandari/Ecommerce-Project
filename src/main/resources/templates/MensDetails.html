@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.w3.org/1999/xhtml">
+<head>
+    <title>LoverForever</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet"
+          href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+</head>
+<style>
+    .carousel-control-prev-icon {
+        background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' fill='%23000' viewBox='0 0 16 16'%3e%3cpath d='M11.354 1.646a.5.5 0 0 1 0 .708L5.707 8l5.647 5.646a.5.5 0 0 1-.708.708l-6-6a.5.5 0 0 1 0-.708l6-6a.5.5 0 0 1 .708 0z'/%3e%3c/svg%3e");
+    }
+
+    .carousel-control-next-icon {
+        background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' fill='%23000' viewBox='0 0 16 16'%3e%3cpath d='M4.646 1.646a.5.5 0 0 1 .708 0l6 6a.5.5 0 0 1 0 .708l-6 6a.5.5 0 0 1-.708-.708L10.293 8 4.646 2.354a.5.5 0 0 1 0-.708z'/%3e%3c/svg%3e");
+    }
+</style>
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar navbar-expand-lg navbar-light bg-light">
+    <div class="container-fluid">
+        <a class="navbar-brand fw-bold" th:href="@{/ecommerce/home}">LoveForever</a>
+
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div class="collapse navbar-collapse" id="navbarSupportedContent">
+
+            <!-- LEFT MENU -->
+            <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+                <li class="nav-item"><a class="nav-link active" href="#">MEN</a></li>
+                <li class="nav-item"><a class="nav-link" href="#">WOMEN</a></li>
+                <li class="nav-item"><a class="nav-link" href="#">KIDS</a></li>
+                <li class="nav-item"><a class="nav-link" href="#">GENZ</a></li>
+                <li class="nav-item">
+                    <a class="nav-link" href="#">STUDIO <sup class="text-danger fw-bold">NEW</sup></a>
+                </li>
+                <li class="nav-item dropdown">
+                    <a class="nav-link dropdown-toggle" href="#" data-bs-toggle="dropdown">New</a>
+                    <ul class="dropdown-menu">
+                        <li><a class="dropdown-item" href="#">Action</a></li>
+                        <li><a class="dropdown-item" href="#">Another action</a></li>
+                    </ul>
+                </li>
+            </ul>
+
+            <!-- SEARCH BAR -->
+            <form class="d-flex me-4" role="search">
+                <input class="form-control me-2" type="search" placeholder="Search">
+                <button class="btn btn-outline-success">Search</button>
+            </form>
+
+            <!-- RIGHT MENU -->
+            <ul class="navbar-nav">
+                <div class="dropdown">
+                    <button class="btn btn-secondary dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false">
+                        Profile
+                    </button>
+                    <ul class="dropdown-menu">
+                        <li><a class="dropdown-item" th:href="@{/ecommerce}">Logout</a></li>
+                        <li><a class="dropdown-item" href="#">Another action</a></li>
+                        <li><a class="dropdown-item" href="#">Something else here</a></li>
+                    </ul>
+                </div>
+                <li class="nav-item"><a class="nav-link" href="#">Wishlist</a></li>
+                <li class="nav-item"><a class="nav-link" href="#">Bag</a></li>
+            </ul>
+
+        </div>
+    </div>
+</nav>
+
+<div class="container mt-5">
+    <div class="row">
+
+        <!-- LEFT SIDE -->
+        <div class="col-md-6">
+
+            <div id="carouselExampleDark" class="carousel slide">
+
+                <div class="carousel-inner">
+
+                    <div class="carousel-item active">
+                        <img th:src="@{/ecommerce/adminhome/image/{id}(id=${product.product_id})}"
+                             class="d-block w-100"
+                             style="height:540px;">
+                    </div>
+                </div>
+            </div>
+        </div>
+
+
+        <!-- RIGHT SIDE -->
+        <div class="col-md-6">
+
+            <h3 th:text="${product.product_name}"></h3>
+
+            <p class="text-success fw-bold">Brand: Fruit of the Loom</p>
+
+            <p>
+                <i class="bi bi-star-fill text-warning"></i>
+                <i class="bi bi-star-fill text-warning"></i>
+                <i class="bi bi-star-fill text-warning"></i>
+                <i class="bi bi-star-fill text-warning"></i>
+                <i class="bi bi-star-half text-warning"></i>
+
+                4.5 Ratings | 2.3k Reviews
+            </p>
+
+            <h2 class="text-danger">Rs. <span class="text-danger" th:text="${product.product_price}"></span></h2>
+
+            <p>
+                <del class="text-muted">Rs. 2,500</del>
+                <span class="text-success fw-bold">-40%</span>
+            </p>
+
+            <p class="fw-bold">Stock Available: <span th:text="${product.product_stock}"></span></p>
+
+            <p class="text-success">
+                ✔ In Stock (<span th:text="${product.product_stock}"></span>)
+            </p>
+
+            <p>
+                ✔ 100% Premium Cotton <br>
+                ✔ Soft & Comfortable Fabric <br>
+                ✔ Regular Fit Casual Wear <br>
+                ✔ Breathable Material for Daily Use
+            </p>
+
+            <p class="text-success fw-bold">
+                Free Delivery Available
+            </p>
+
+            <div class="d-flex gap-2">
+
+            <form th:action="@{/ecommerce/cart/add/{id}(id=${product.product_id})}" method="post">
+            <button type="submit" class="btn btn-warning btn-lg" >
+                Add to Cart
+            </button>
+            </form>
+
+            <button class="btn btn-danger btn-lg">
+              Buy Now
+            </button>
+
+            </div>
+
+        </div>
+
+        <div class="mt-4">
+
+            <h5 class="fw-bold">Customer Reviews</h5>
+
+            <!-- Overall rating -->
+            <div class="mb-3">
+                <i class="bi bi-star-fill text-warning"></i>
+                <i class="bi bi-star-fill text-warning"></i>
+                <i class="bi bi-star-fill text-warning"></i>
+                <i class="bi bi-star-fill text-warning"></i>
+                <i class="bi bi-star-half text-warning"></i>
+
+                <span class="fw-bold">4.5 out of 5</span>
+                <p class="text-muted mb-0">Based on 2,300 reviews</p>
+            </div>
+
+            <hr>
+
+            <!-- Individual reviews -->
+            <div class="mb-3">
+                <p class="fw-bold mb-1">⭐ ⭐ ⭐ ⭐ ⭐  - Excellent Quality</p>
+                <p class="mb-1">“Very comfortable T-shirt. Fabric is soft and perfect fit. Highly recommended!”</p>
+                <small class="text-muted">— Ram Sharma</small>
+            </div>
+
+            <div class="mb-3">
+                <p class="fw-bold mb-1">⭐ ⭐ ⭐ ⭐  - Good Product</p>
+                <p class="mb-1">“Nice quality but delivery was a bit late. Overall satisfied.”</p>
+                <small class="text-muted">— Sita Rai</small>
+            </div>
+
+            <div class="mb-3">
+                <p class="fw-bold mb-1">⭐ ⭐ ⭐ ⭐ ⭐  - Perfect</p>
+                <p class="mb-1">“Exactly as shown in the picture. Value for money.”</p>
+                <small class="text-muted">— Anil KC</small>
+            </div>
+
+        </div>
+
+    </div>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

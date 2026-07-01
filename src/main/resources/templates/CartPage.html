@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.w3.org/1999/xhtml">
+<head>
+    <title>LoveForever</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet"
+          href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar navbar-expand-lg navbar-light bg-light">
+    <div class="container-fluid">
+        <a class="navbar-brand fw-bold" th:href="@{/ecommerce/dashboard}">LoveForever</a>
+
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div class="collapse navbar-collapse" id="navbarSupportedContent">
+
+            <!-- LEFT MENU -->
+            <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+                <li class="nav-item"><a class="nav-link active" href="#">MEN</a></li>
+                <li class="nav-item"><a class="nav-link" href="#">WOMEN</a></li>
+                <li class="nav-item"><a class="nav-link" href="#">KIDS</a></li>
+                <li class="nav-item"><a class="nav-link" href="#">GENZ</a></li>
+                <li class="nav-item">
+                    <a class="nav-link" href="#">STUDIO <sup class="text-danger fw-bold">NEW</sup></a>
+                </li>
+                <li class="nav-item dropdown">
+                    <a class="nav-link dropdown-toggle" href="#" data-bs-toggle="dropdown">New</a>
+                    <ul class="dropdown-menu">
+                        <li><a class="dropdown-item" href="#">Action</a></li>
+                        <li><a class="dropdown-item" href="#">Another action</a></li>
+                    </ul>
+                </li>
+            </ul>
+
+            <!-- SEARCH BAR -->
+            <form class="d-flex me-4" role="search">
+                <input class="form-control me-2" type="search" placeholder="Search">
+                <button class="btn btn-outline-success">Search</button>
+            </form>
+
+            <!-- RIGHT MENU -->
+            <ul class="navbar-nav">
+                <li class="nav-item"><a class="nav-link" href="#">Profile</a></li>
+                <li class="nav-item"><a class="nav-link" href="#">Wishlist</a></li>
+                <li class="nav-item"><a class="nav-link" href="#">Bag</a></li>
+            </ul>
+
+        </div>
+    </div>
+</nav>
+
+<table class="table">
+    <thead>
+    <tr>
+        <th scope="col">S.N</th>
+        <th scope="col">Product</th>
+        <th scope="col">Price</th>
+        <th scope="col">Quantity</th>
+        <th>Action</th>
+    </tr>
+    </thead>
+    <tbody>
+    <tr th:each="item : ${cartItems}">
+        <td th:text="${item.cartitem_id}"></td>
+        <td th:text="${item.product_id.product_name }"></td>
+        <td th:text="${item.product_id.product_price }"></td>
+        <td>
+            <a th:href="@{'/ecommerce/cart/increase/' + ${item.cartitem_id}}"
+               class="btn btn-danger btn-sm">
+                +
+            </a>
+            <span th:text="${item.cart_quantity}"></span>
+            <a th:href="@{'/ecommerce/cart/decrease/' + ${item.cartitem_id}}"
+               class="btn btn-danger btn-sm">
+                +
+            </a>
+        </td>
+        <td>
+            <a th:href="@{'/ecommerce/cart/delete/' + ${item.cartitem_id}}"
+               class="btn btn-danger btn-sm"
+               onclick="return confirm('Do you want to delete this item?')">
+                Delete
+            </a>
+        </td>
+    </tr>
+    </tbody>
+</table>
+
+</body>
+</html>
