@@ -10,6 +10,7 @@ import org.springframework.stereotype.Service;
 import org.springframework.web.bind.annotation.ModelAttribute;
 
 import java.util.List;
+import java.util.stream.Collectors;
 
 @Service
 public class CartItemServicer {
@@ -29,6 +30,13 @@ public class CartItemServicer {
 
     public List<CartItem> getItem() {
         return cartItemRepo.findAll();
+    }
+
+    public List<CartItem> getItemsByCartId(Long cartId) {
+        List<CartItem> allItems = cartItemRepo.findAll();
+        return allItems.stream()
+                .filter(item -> item.getCart_id().getCart_id().equals(cartId))
+                .collect(Collectors.toList());
     }
 
     public void deleteById(Long id) {

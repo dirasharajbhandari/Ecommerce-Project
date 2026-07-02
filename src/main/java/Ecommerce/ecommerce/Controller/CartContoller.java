@@ -11,6 +11,7 @@ import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.*;
 
 import java.security.Principal;
+import java.util.ArrayList;
 import java.util.List;
 
 @Controller
@@ -29,12 +30,21 @@ public class CartContoller {
    @Autowired
     CartItemServicer cartItemServicer;
     @GetMapping("/cart")
-    public String cartPage(Model model) {
+    public String cartPage(Model model, HttpSession session) {
+        RegisterUser user = (RegisterUser) session.getAttribute("loggedInUser");
+        if (user == null) {
+            return "redirect:/ecommerce/login";
+        }
 
-        List<CartItem> item = cartItemServicer.getItem();
+        CartTable cart = cartServicer.findByRegisterId(user.getRegisterid());
+        if (cart == null) {
+            // If the user doesn't have a cart, create an empty one? Or just show empty.
+            model.addAttribute("cartItems", new ArrayList<>());
+            return "CartPage";
+        }
 
-        model.addAttribute("cartItems", item);
-
+        List<CartItem> items = cartItemServicer.getItemsByCartId(cart.getCart_id());
+        model.addAttribute("cartItems", items);
         return "CartPage";
     }
     @PostMapping("cart/add/{id}")
