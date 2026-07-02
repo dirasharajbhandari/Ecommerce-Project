@@ -44,8 +44,16 @@ public class CartItemServicer {
     }
 
     public void decreaseById(Long id) {
+
         CartItem cartItem = cartItemRepo.findById(id).orElse(null);
-        cartItem.setCart_quantity(cartItem.getCart_quantity()-1);
-        cartItemRepo.save(cartItem);
+        if(cartItem!=null) {
+            int newQuanity = cartItem.getCart_quantity() - 1;
+            if (newQuanity < 1) {
+                cartItemRepo.delete(cartItem);
+            } else {
+                cartItem.setCart_quantity(newQuanity);
+                cartItemRepo.save(cartItem);
+            }
+        }
     }
 }
