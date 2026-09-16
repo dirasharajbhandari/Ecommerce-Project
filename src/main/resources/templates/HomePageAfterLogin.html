@@ -3,13 +3,107 @@
 <head>
     <title>LoverForever</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600&display=swap"
+          rel="stylesheet">
 </head>
-<body>
+<style>
+    body
+    {
+        background-color: white;
+    }
+    .title{
+       font-family: 'Playfair Display', serif;
+       font-size: 64px;
+       font-weight: 600;
+       line-height: 1;
+       color: #111;
+       margin: 0;
+       margin-left: 50px;
+       margin-top:140px
 
+   }
+   .rectangle-image{
+       width: 400px;
+       height: 450px;
+       margin-left: 850px;
+       margin-top: -290px;
+       overflow: hidden;
+                    position: relative;/* Hides the extra zoomed area */
+       border-radius: 190px 190px 0 0;  /* Apply the radius to the frame */
+        z-index: 3;
+   }
+   .rectangle-image img{
+       width: 100%;
+       height: 100%;
+       object-fit: cover;
+
+   }
+       .circle-image
+       {
+           width: 200px;
+           height: 200px;
+           border-radius: 50%;
+           overflow: hidden;
+           position:absolute;
+           margin-left: 723px;
+           margin-top: -390px;
+           z-index: 3;
+       }
+       .circle-image img
+       {
+       width: 100%;
+       height: 100%;
+       object-fit: cover;
+   }
+       .square-image
+       {
+       background-color: #D8C3B2;
+           width: 200px;
+           height: 260px;
+           overflow: hidden;
+           position:absolute;
+           margin-left: 780px;
+           margin-top: -290px;
+           z-index: 1;
+       }
+
+       .rectangle2-image{
+
+       width: 400px;
+       height: 380px;
+       margin-left: 930px;
+       margin-top: -450px;
+       border: 4px solid #D8C3B2;
+       overflow: hidden;
+       position: relative;/* Hides the extra zoomed area */
+       border-radius: 190px 190px 0 0;  /* Apply the radius to the frame */
+        z-index: 1;
+   }
+       .para
+       {
+       width:480px;
+       position:absolute;
+       margin-left:50px;
+       color:#696765;
+       }
+    .button-shop button
+    {
+    margin-left:50px;
+     background-color:#C9A66B;
+    color:white;
+    border:none;
+    width:150px;
+    height:50px;
+    border-radius:10px;
+    padding:12px 30px;
+    font-weight:600;
+    }
+</style>
+<body>
 <!-- NAVBAR -->
-<nav class="navbar navbar-expand-lg navbar-light bg-light">
+<nav class="navbar navbar-expand-lg" style="background-color:#6F4E37;">
     <div class="container-fluid">
-        <a class="navbar-brand fw-bold" th:href="@{/ecommerce/dashboard}">LoveForever</a>
+        <a class="navbar-brand fw-bold text-light " style="margin-left:40px ; font-family: 'Playfair Display', serif; " th:href="@{/ecommerce/home}">LoveForever</a>
 
         <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent">
             <span class="navbar-toggler-icon"></span>
@@ -17,60 +111,56 @@
 
         <div class="collapse navbar-collapse" id="navbarSupportedContent">
 
-            <!-- LEFT MENU -->
-            <ul class="navbar-nav me-auto mb-2 mb-lg-0">
-                <li class="nav-item"><a class="nav-link active" href="#">MEN</a></li>
-                <li class="nav-item"><a class="nav-link" href="#">WOMEN</a></li>
-                <li class="nav-item"><a class="nav-link" href="#">KIDS</a></li>
-                <li class="nav-item"><a class="nav-link" href="#">GENZ</a></li>
-                <li class="nav-item">
-                    <a class="nav-link" href="#">STUDIO <sup class="text-danger fw-bold">NEW</sup></a>
-                </li>
-                <li class="nav-item dropdown">
-                    <a class="nav-link dropdown-toggle" href="#" data-bs-toggle="dropdown">New</a>
-                    <ul class="dropdown-menu">
-                        <li><a class="dropdown-item" href="#">Action</a></li>
-                        <li><a class="dropdown-item" href="#">Another action</a></li>
-                    </ul>
-                </li>
+            <!-- LEFT MENU (Centered) -->
+            <ul class="navbar-nav mx-auto mb-2 mb-lg-0">
+                <li class="nav-item"><a class="nav-link active text-light " href="#">Home Page</a></li>
+                <li class="nav-item"><a class="nav-link text-light" href="#">About us</a></li>
+                <li class="nav-item"><a class="nav-link text-light" href="#">Blog</a></li>
+                <li class="nav-item"><a class="nav-link text-light" href="#">Contacts</a></li>
             </ul>
-
-            <!-- SEARCH BAR -->
-            <form class="d-flex me-4" role="search">
-                <input class="form-control me-2" type="search" placeholder="Search">
-                <button class="btn btn-outline-success">Search</button>
-            </form>
 
             <!-- RIGHT MENU -->
             <ul class="navbar-nav">
-                <li class="nav-item"><a class="nav-link" href="#">Profile</a></li>
-                <li class="nav-item"><a class="nav-link" href="#">Wishlist</a></li>
-                <li class="nav-item"><a class="nav-link" href="#">Bag</a></li>
+                <li class="nav-item"><a class="nav-link text-light" th:href="@{/ecommerce}">Log out</a></li>
             </ul>
 
         </div>
     </div>
 </nav>
 
-<div style="display:flex; width:100%;">
-    <img src="https://t3.ftcdn.net/jpg/08/37/15/96/360_F_837159615_f2EJ1Yt2OgR0wS301PgGykyIbVDMGZuM.jpg"
-         style="flex:1; height:338px; object-fit:cover; min-width:0;">
+<div>
+    <h1 class="title">Carry style with<br>confidence,everyday<br>essential</h1><br>
+    <p class="para">Discover timeless fashion crafted for every moment. From everyday essentials to statement pieces, LoveForever brings elegance, comfort, and confidence to your wardrobe.</p>
 
-    <img src="https://www.shutterstock.com/image-photo/big-sale-clothing-store-prices-600nw-2615084285.jpg"
-         style="flex:1; height:338px; object-fit:cover; min-width:0;">
+    <div class="rectangle-image">
+        <img src="https://static.vecteezy.com/system/resources/previews/017/380/592/large_2x/three-dressed-mannequins-standing-in-a-store-casual-women-s-clothing-store-in-the-mall-boutique-mannequins-in-a-fashion-store-shopping-store-without-people-ukraine-kyiv-may-23-2022-free-photo.jpg" alt="Bag">
+    </div>
 
-    <img src="https://static.vecteezy.com/system/resources/previews/017/380/592/large_2x/three-dressed-mannequins-standing-in-a-store-casual-women-s-clothing-store-in-the-mall-boutique-mannequins-in-a-fashion-store-shopping-store-without-people-ukraine-kyiv-may-23-2022-free-photo.jpg"
-         style="flex:1; height:338px; object-fit:cover; min-width:0;">
-</div>
+    <div class="circle-image">
+        <img src="https://t3.ftcdn.net/jpg/08/37/15/96/360_F_837159615_f2EJ1Yt2OgR0wS301PgGykyIbVDMGZuM.jpg" alt="Bag">
+    </div>
+
+    <div class="square-image">
+
+    </div>
+
+    <div class="rectangle2-image">
+        <img src="" alt="Bag">
+    </div><br>
+
+    <div class="button-shop">
+        <button>SHOP NOW</button>
+    </div>
+</div><br><br>
 
 <!-- CARDS SECTION -->
-<div class="container mt-5">
-    <div class="row row-cols-1 row-cols-md-5 g-5">
+<div class="container mt-5" style="margin-left:40px; spacing: 40px;">
+    <div class="row row-cols-1 row-cols-md-4 g-7">
 
         <div class="col">
             <div class="card">
                 <a th:href="@{/ecommerce/mens}" class="text-dark text-decoration-none">
-                <img src="https://media.istockphoto.com/id/1210584470/photo/menswear-store.jpg?s=612x612&w=0&k=20&c=8YjvKhiJjOlm7APvfmdpkAfn7Xm1xy0niLhMkcHvc84" class="card-img-top">
+                <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ_ryqO8l2DnOFjkZGmln2o1gMilrnLAhl9UOkD7yhk6w&s=10" class="card-img-top">
                 <div class="card-body">
                     <h5 class="card-title">Men Collection</h5>
                     <p class="card-text">Explore stylish outfits for men.</p>
@@ -81,7 +171,7 @@
 
         <div class="col">
             <div class="card">
-                <img src="https://universitytimes.ie/wp-content/uploads/2019/09/vintage-shops-e1569515559904.jpg" class="card-img-top">
+                <img src="https://i2-prod.walesonline.co.uk/article34193094.ece/ALTERNATES/s1200f/0_Roman-cream-dress-2.jpg" class="card-img-top">
                 <div class="card-body">
                     <h5 class="card-title">Women Collection</h5>
                     <p class="card-text">Trendy fashion for women.</p>
@@ -91,7 +181,7 @@
 
         <div class="col">
             <div class="card">
-                <img src="https://universitytimes.ie/wp-content/uploads/2019/09/vintage-shops-e1569515559904.jpg" class="card-img-top">
+                <img src="https://cdn.shopify.com/s/files/1/0620/2297/5557/files/nakshatra-kids-collection.webp?v=1769580355" class="card-img-top">
                 <div class="card-body">
                     <h5 class="card-title">Kids Collection</h5>
                     <p class="card-text">Cute and comfy styles for kids.</p>
@@ -101,25 +191,13 @@
 
         <div class="col">
             <div class="card">
-                <img src="https://universitytimes.ie/wp-content/uploads/2019/09/vintage-shops-e1569515559904.jpg" class="card-img-top">
+                <img src="https://showoffff.in/cdn/shop/articles/blog_banners_37.webp?v=1780040211&width=1200" class="card-img-top">
                 <div class="card-body">
                     <h5 class="card-title">GenZ Trends</h5>
                     <p class="card-text">Latest GenZ fashion trends.</p>
                 </div>
             </div>
         </div>
-
-        <div class="col">
-            <div class="card">
-                <img src="https://universitytimes.ie/wp-content/uploads/2019/09/vintage-shops-e1569515559904.jpg" class="card-img-top">
-                <div class="card-body">
-                    <h5 class="card-title">GenZ Trends</h5>
-                    <p class="card-text">Latest GenZ fashion trends.</p>
-                </div>
-            </div>
-        </div>
-
-
     </div>
 </div>
 

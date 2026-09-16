@@ -13,4 +13,6 @@ import java.util.List;
 @Repository
 public interface CartItemRepo extends JpaRepository<CartItem, Long> {
 
+    @Query("SELECT c FROM CartItem c WHERE c.cart = :cart ORDER BY c.cartitem_id ASC")
+    List findByCartOrderedById(@Param("cart") CartTable cart);
 }

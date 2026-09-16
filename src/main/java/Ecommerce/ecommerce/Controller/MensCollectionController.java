@@ -9,6 +9,7 @@ import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestParam;
 
 import java.util.List;
 
@@ -19,9 +20,20 @@ public class MensCollectionController {
     @Autowired
     ProductServicer productServicer;
     @GetMapping("/mens")
-    public String menspage(Model model)
+    public String menspage(Model model,
+                           @RequestParam(required = false) String category,
+                           @RequestParam(required = false) String maxPrice)
     {
-        List<Product> product = productServicer.getallproduct();
+        List<Product> product;
+        if(category == null && maxPrice == null)
+        {
+           product = productServicer.getallproduct();
+        }
+        else
+        {
+            product = productServicer.getFilterproduct(category, maxPrice);
+        }
+
         model.addAttribute("products",product);
         return "MensCollection";
     }

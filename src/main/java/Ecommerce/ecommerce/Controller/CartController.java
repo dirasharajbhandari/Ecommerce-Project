@@ -10,13 +10,11 @@ import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.*;
 
-import java.security.Principal;
-import java.util.ArrayList;
 import java.util.List;
 
 @Controller
 @RequestMapping("/ecommerce")
-public class CartContoller {
+public class CartController {
 
     @Autowired
     ProductServicer productServicer;
@@ -29,25 +27,35 @@ public class CartContoller {
 
    @Autowired
     CartItemServicer cartItemServicer;
+
     @GetMapping("/cart")
-    public String cartPage(Model model, HttpSession session) {
+    public String cartPage(HttpSession session, Model model) {
+
         RegisterUser user = (RegisterUser) session.getAttribute("loggedInUser");
+
         if (user == null) {
             return "redirect:/ecommerce/login";
         }
 
+        System.out.println("User ID: " + user.getRegisterid());
+
         CartTable cart = cartServicer.findByRegisterId(user.getRegisterid());
+
+        System.out.println("Cart: " + cart);
+
         if (cart == null) {
-            // If the user doesn't have a cart, create an empty one? Or just show empty.
-            model.addAttribute("cartItems", new ArrayList<>());
+            model.addAttribute("cartItems", List.of());
+            model.addAttribute("totalAmount", 0.0);
             return "CartPage";
         }
 
-        List<CartItem> items = cartItemServicer.getItemsByCartId(cart.getCart_id());
+        List<CartItem> items = cartItemServicer.findByCart(cart);
+
         model.addAttribute("cartItems", items);
+        model.addAttribute("totalAmount", 0.0);
         return "CartPage";
     }
-    @PostMapping("cart/add/{id}")
+    @PostMapping("/cart/add/{id}")
     public String cartaddpage(@PathVariable Long id, HttpSession session,Model model)
     {
         RegisterUser user = (RegisterUser) session.getAttribute("loggedInUser");
@@ -66,7 +74,7 @@ public class CartContoller {
         }
 
         CartItem item = new CartItem();
-        item.setCart_id(cart);
+        item.setCart(cart);
         item.setProduct_id(product);
         item.setCart_quantity(1);
 
@@ -93,4 +101,30 @@ public class CartContoller {
         cartItemServicer.decreaseById(id);
         return "redirect:/ecommerce/cart";
     }
+
+    @PostMapping("/cart/total")
+    public String calculate(@RequestParam (required = false , name = "selectedItems") List<Long> selectedItems, HttpSession session, Model model)
+    {
+        RegisterUser registerUser = (RegisterUser) session.getAttribute("loggedInUser");
+
+        if(registerUser == null)
+        {
+            return "redirect:/ecommerce/login";
+        }
+
+        //now see the logged in user ko cart
+        CartTable cart = cartServicer.findByRegisterId(registerUser.getRegisterid());
+        List<CartItem> item = cartItemServicer.findByCart(cart);
+
+        double total=0;
+        if(selectedItems != null)
+        {
+            total = cartItemServicer.calculate(selectedItems);
+        }
+        model.addAttribute("cartItems",item);
+        model.addAttribute("totalAmount",total);
+
+        return "CartPage";
+    }
+
 }

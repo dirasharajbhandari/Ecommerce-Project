@@ -40,6 +40,7 @@ public class Product {
     private String image_type;
 
     @Lob
+    @Basic(fetch = FetchType.LAZY)
     @Column(name = "image_data")
     private byte[] image_data;
 

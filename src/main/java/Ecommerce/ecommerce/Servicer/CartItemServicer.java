@@ -10,8 +10,7 @@ import org.springframework.stereotype.Service;
 import org.springframework.web.bind.annotation.ModelAttribute;
 
 import java.util.List;
-import java.util.stream.Collectors;
-
+import org.springframework.transaction.annotation.Transactional;
 @Service
 public class CartItemServicer {
 
@@ -31,12 +30,9 @@ public class CartItemServicer {
     public List<CartItem> getItem() {
         return cartItemRepo.findAll();
     }
-
-    public List<CartItem> getItemsByCartId(Long cartId) {
-        List<CartItem> allItems = cartItemRepo.findAll();
-        return allItems.stream()
-                .filter(item -> item.getCart_id().getCart_id().equals(cartId))
-                .collect(Collectors.toList());
+    @Transactional
+    public List<CartItem> findByCart(CartTable cart_id) {
+        return cartItemRepo.findByCartOrderedById(cart_id);
     }
 
     public void deleteById(Long id) {
@@ -63,5 +59,26 @@ public class CartItemServicer {
                 cartItemRepo.save(cartItem);
             }
         }
+    }
+
+
+    public double calculate(List<Long> selectedItem) {
+
+        double total=0.0;
+
+        if (selectedItem == null || selectedItem.isEmpty()) {
+            return 0.0;
+        }
+
+        for(long id : selectedItem)
+        {
+            CartItem item = cartItemRepo.findById(id).orElse(null);
+            if(item!=null) {
+                double price = item.getProduct_id().getProduct_price();
+                int quantity = item.getCart_quantity();
+                total += price * quantity;
+            }
+        }
+        return total;
     }
 }

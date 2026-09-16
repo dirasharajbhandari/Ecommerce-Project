@@ -19,8 +19,7 @@ public class CartServicer {
 
     public CartTable findByRegisterId(Long id)
     {
-        return cartRepo.findById(id).orElse(null);
+        return cartRepo.findByRegisterId(id);
     }
-
 
 }

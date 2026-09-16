@@ -31,4 +31,7 @@ public class ProductServicer {
         return productRepo.findById(id).orElse(null);
     }
 
+    public List<Product> getFilterproduct(String category, String maxPrice) {
+        return productRepo.filterProducts(category, maxPrice);
+    }
 }

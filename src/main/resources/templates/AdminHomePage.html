@@ -1,16 +1,248 @@
 <!DOCTYPE html>
-<html xmlns:th="http://www.thymeleaf.org">
+<html xmlns:th="http://www.w3.org/1999/xhtml">
 <head>
-    <title>LoveForever</title>
+    <title>LoverForever</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600&display=swap"
+          rel="stylesheet">
 </head>
+<style>
+    body
+    {
+        background-color: white;
+    }
+    .title{
+       font-family: 'Playfair Display', serif;
+       font-size: 64px;
+       font-weight: 600;
+       line-height: 1;
+       color: #111;
+       margin: 0;
+       margin-left: 50px;
+       margin-top:140px
 
+   }
+   .rectangle-image{
+       width: 400px;
+       height: 450px;
+       margin-left: 850px;
+       margin-top: -290px;
+       overflow: hidden;
+                    position: relative;/* Hides the extra zoomed area */
+       border-radius: 190px 190px 0 0;  /* Apply the radius to the frame */
+        z-index: 3;
+   }
+   .rectangle-image img{
+       width: 100%;
+       height: 100%;
+       object-fit: cover;
+
+   }
+       .circle-image
+       {
+           width: 200px;
+           height: 200px;
+           border-radius: 50%;
+           overflow: hidden;
+           position:absolute;
+           margin-left: 723px;
+           margin-top: -390px;
+           z-index: 3;
+       }
+       .circle-image img
+       {
+       width: 100%;
+       height: 100%;
+       object-fit: cover;
+   }
+       .square-image
+       {
+       background-color: #D8C3B2;
+           width: 200px;
+           height: 260px;
+           overflow: hidden;
+           position:absolute;
+           margin-left: 780px;
+           margin-top: -290px;
+           z-index: 1;
+       }
+
+       .rectangle2-image{
+
+       width: 400px;
+       height: 380px;
+       margin-left: 930px;
+       margin-top: -450px;
+       border: 4px solid #D8C3B2;
+       overflow: hidden;
+       position: relative;/* Hides the extra zoomed area */
+       border-radius: 190px 190px 0 0;  /* Apply the radius to the frame */
+        z-index: 1;
+   }
+       .para
+       {
+       width:480px;
+       position:absolute;
+       margin-left:50px;
+       color:#696765;
+       }
+    .button-shop button
+    {
+    margin-left:50px;
+     background-color:#C9A66B;
+    color:white;
+    border:none;
+    width:150px;
+    height:50px;
+    border-radius:10px;
+    padding:12px 30px;
+    font-weight:600;
+    }
+    /* =========================
+   ADMIN PAGE UI
+   ========================= */
+
+main {
+    padding: 55px 6%;
+    background: #faf8f5;
+    min-height: calc(100vh - 56px);
+
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 30px;
+
+    align-items: stretch;
+}
+
+/* Card common style */
+main .card {
+    width: 100% !important;
+    border: none;
+    border-radius: 18px;
+    overflow: hidden;
+    background: #ffffff;
+    box-shadow: 0 8px 25px rgba(74, 55, 40, 0.10);
+    transition: all 0.3s ease;
+    display: flex;
+    flex-direction: column;
+}
+
+main .card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 15px 35px rgba(74, 55, 40, 0.18);
+}
+
+/* Card images */
+main .card-img-top {
+    width: 100%;
+    height: 280px;
+    object-fit: cover;
+    transition: transform 0.4s ease;
+}
+
+main .card:hover .card-img-top {
+    transform: scale(1.04);
+}
+
+/* Card body */
+main .card-body {
+    padding: 25px;
+    display: flex;
+    flex-direction: column;
+    flex-grow: 1;
+}
+
+/* Product title */
+main .card-title {
+    color: #3f3025;
+    font-family: 'Playfair Display', serif;
+    font-size: 23px;
+    font-weight: 600;
+    margin-bottom: 10px;
+}
+
+/* Description */
+main .card-text {
+    color: #77706a;
+    font-size: 14px;
+    line-height: 1.7;
+    margin-bottom: 20px;
+}
+
+/* Price */
+main .card-body h5:nth-of-type(2) {
+    color: #b1844b;
+    font-family: 'Playfair Display', serif;
+    font-size: 22px;
+    font-weight: 600;
+    margin-top: auto;
+    margin-bottom: 18px;
+}
+
+/* Buttons */
+main .btn {
+    border: none;
+    border-radius: 9px;
+    background-color: #6F4E37;
+    color: white;
+    padding: 11px 20px;
+    font-weight: 600;
+    transition: all 0.3s ease;
+}
+
+main .btn:hover {
+    background-color: #4f3525;
+    transform: translateY(-2px);
+}
+
+/* Category card */
+main .card:first-child {
+    background: #fffdf9;
+    border: 1px solid #eadfd3;
+}
+
+main .card:first-child .card-img-top {
+    height: 280px;
+}
+
+main .card:first-child .card-title {
+    color: #6F4E37;
+}
+
+main .card:first-child .btn {
+    background-color: #C9A66B;
+}
+
+main .card:first-child .btn:hover {
+    background-color: #aa864f;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+
+    main {
+        padding: 35px 20px;
+        grid-template-columns: 1fr;
+    }
+
+    main .card-img-top {
+        height: 250px;
+    }
+}
+
+@media (min-width: 769px) and (max-width: 1100px) {
+
+    main {
+        grid-template-columns: repeat(2, 1fr);
+        padding: 40px 30px;
+    }
+}
+</style>
 <body>
-
 <!-- NAVBAR -->
-<nav class="navbar navbar-expand-lg navbar-light bg-light">
+<nav class="navbar navbar-expand-lg" style="background-color:#6F4E37;">
     <div class="container-fluid">
-        <a class="navbar-brand fw-bold" th:href="@{/ecommerce}">LoverForever</a>
+        <a class="navbar-brand fw-bold text-light " style="margin-left:40px ; font-family: 'Playfair Display', serif; " th:href="@{/ecommerce/home}">LoveForever</a>
 
         <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent">
             <span class="navbar-toggler-icon"></span>
@@ -18,35 +250,17 @@
 
         <div class="collapse navbar-collapse" id="navbarSupportedContent">
 
-            <!-- LEFT MENU -->
-            <ul class="navbar-nav me-auto mb-2 mb-lg-0">
-                <li class="nav-item"><a class="nav-link active" href="#">MEN</a></li>
-                <li class="nav-item"><a class="nav-link" href="#">WOMEN</a></li>
-                <li class="nav-item"><a class="nav-link" href="#">KIDS</a></li>
-                <li class="nav-item"><a class="nav-link" href="#">GENZ</a></li>
-                <li class="nav-item">
-                    <a class="nav-link" href="#">STUDIO <sup class="text-danger fw-bold">NEW</sup></a>
-                </li>
-                <li class="nav-item dropdown">
-                    <a class="nav-link dropdown-toggle" href="#" data-bs-toggle="dropdown">New</a>
-                    <ul class="dropdown-menu">
-                        <li><a class="dropdown-item" href="#">Action</a></li>
-                        <li><a class="dropdown-item" href="#">Another action</a></li>
-                    </ul>
-                </li>
+            <!-- LEFT MENU (Centered) -->
+            <ul class="navbar-nav mx-auto mb-2 mb-lg-0">
+                <li class="nav-item"><a class="nav-link active text-light " href="#">Home Page</a></li>
+                <li class="nav-item"><a class="nav-link text-light" href="#">About us</a></li>
+                <li class="nav-item"><a class="nav-link text-light" href="#">Blog</a></li>
+                <li class="nav-item"><a class="nav-link text-light" href="#">Contacts</a></li>
             </ul>
-
-            <!-- SEARCH BAR -->
-            <form class="d-flex me-4" role="search">
-                <input class="form-control me-2" type="search" placeholder="Search">
-                <button class="btn btn-outline-success">Search</button>
-            </form>
 
             <!-- RIGHT MENU -->
             <ul class="navbar-nav">
-                <li class="nav-item"><a class="nav-link" href="/ecommerce/register">Profile</a></li>
-                <li class="nav-item"><a class="nav-link" href="/ecommerce/register">Register</a></li>
-                <li class="nav-item"><a class="nav-link" href="/ecommerce/login">Login</a></li>
+                <li class="nav-item"><a class="nav-link text-light" th:href="@{/ecommerce}">Log out</a></li>
             </ul>
 
         </div>
@@ -54,27 +268,67 @@
 </nav>
 
 <main>
-    <div class="card" style="width: 18rem;">
-        <img src="https://www.lemon8-app.com/seo/image?item_id=7562389946397540919&index=0&sign=416cbfed9212831949095b224942c64f" class="card-img-top" alt="...">
+
+    <!-- CATEGORY CARD -->
+    <div class="card">
+
+        <img
+                src="https://www.lemon8-app.com/seo/image?item_id=7562389946397540919&index=0&sign=416cbfed9212831949095b224942c64f"
+                class="card-img-top"
+                alt="Categories">
+
         <div class="card-body">
-            <h5 class="card-title">Category</h5>
+
+            <h5 class="card-title">
+                Product Categories
+            </h5>
+
             <p class="card-text">
-                Explore a wide range of categories including electronics, fashion, accessories, and more. Find quality products that match your needs and lifestyle.
+                Explore and manage your product categories.
+                Organize electronics, fashion, accessories,
+                and more from your admin dashboard.
             </p>
-            <a href="/ecommerce/admincategory" class="btn btn-primary">Enter Category</a>
+
+            <a href="/ecommerce/admincategory"
+               class="btn">
+                Manage Categories
+            </a>
+
         </div>
     </div>
 
 
-    <div class="card" style="width: 18rem;"  th:each="product : ${products}">
-        <img th:src="@{/ecommerce/adminhome/image/{id}(id=${product.product_id})}" class="card-img-top" alt="...">
+    <!-- PRODUCT CARDS -->
+    <div class="card"
+         th:each="product : ${products}">
+
+        <img
+                th:src="@{/ecommerce/adminhome/image/{id}(id=${product.product_id})}"
+                class="card-img-top"
+                alt="Product image">
+
         <div class="card-body">
-            <h5 class="card-title" th:text="${product.product_name}"></h5>
-            <p class="card-text" th:text="${product.product_description}"></p>
-            <h5 class="card-title" th:text="${product.product_price}"></h5>
-            <a href="#" class="btn btn-primary">Go somewhere</a>
+
+            <h5 class="card-title"
+                th:text="${product.product_name}">
+            </h5>
+
+            <p class="card-text"
+               th:text="${product.product_description}">
+            </p>
+
+            <h5 class="card-title"
+                th:text="'Rs. ' + ${product.product_price}">
+            </h5>
+
+            <a href="#"
+               class="btn">
+                View Product
+            </a>
+
         </div>
     </div>
+
 </main>
 
 </body>

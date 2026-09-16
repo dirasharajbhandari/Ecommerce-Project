@@ -22,7 +22,7 @@ public class CartItem {
     // FK → Cart
     @ManyToOne
     @JoinColumn(name = "cart_id", nullable = false)
-    private CartTable cart_id;
+    private CartTable cart;
 
     // FK → Product
     @ManyToOne
@@ -31,6 +31,5 @@ public class CartItem {
 
     @Column(name = "cart_quantity")
     private Integer cart_quantity;
-
 
 }

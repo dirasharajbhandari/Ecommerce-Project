@@ -21,10 +21,10 @@ public class Order {
     @Column(name = "order_id")
     private Long order_id;
 
-    // FK → Customer table
+    // FK → Customer table (using RegisterUser as customer)
     @ManyToOne
     @JoinColumn(name = "customer_id", nullable = false)
-    private Customer customer_id;
+    private RegisterUser customer;
 
     @Column(name = "order_date")
     private LocalDateTime order_date;

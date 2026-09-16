@@ -34,6 +34,7 @@ public class AdminController {
         adminServicer.save(admin);
         return "redirect:/ecommerce/adminlogin";
     }
+
 //    for login page of admin
 
     @GetMapping("/adminlogin")
@@ -82,9 +83,5 @@ public class AdminController {
                 .contentType(MediaType.parseMediaType(product.getImage_type()))
                 .body(product.getImage_data());
     }
-    //admin homepage
-
-
-
 
 }
